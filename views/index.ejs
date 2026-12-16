@@ -9,8 +9,42 @@
   <body>
     <header>
       <h1>Q&A</h1>
-      <a class="button" href="/create">質問する +</a>
+
+      <!-- ===== ADVANCED B：質問投稿の権限 START ===== -->
+
+      <% if (userId !== null) { %>
+        <a class="button" href="/create">質問する +</a>
+      <% } %>
+
+      <!-- ===== ADVANCED B：END ===== -->
+
     </header>
+
+    <!-- ===== ADVANCED A：ログイン状態の表示 START ===== -->
+
+    <div class="card">
+
+      <% if (userId !== null) { %>
+
+        <p>ログイン中：<%= username %> さん</p>
+
+        <form action="/auth/logout" method="POST">
+          <button type="submit">ログアウト</button>
+        </form>
+
+      <% } else { %>
+
+        <p>ログインしていません</p>
+
+        <a href="/auth/login">ログイン</a>
+        <a href="/auth/register">新規登録</a>
+
+      <% } %>
+
+    </div>
+
+    <!-- ===== ADVANCED A：END ===== -->
+
 
     <h2>質問一覧</h2>
 

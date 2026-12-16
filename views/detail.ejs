@@ -13,11 +13,12 @@
     </header>
 
     <div class="card">
+
       <span class="category">
         <%= questions[0].category %>
       </span>
 
-      <!-- ===== 発展課題G：解決状態の表示 START ===== -->
+      <!-- ===== ADVANCED G：解決状態の表示 START ===== -->
 
       <% if (questions[0].resolved) { %>
         <span class="status-resolved">解決済み</span>
@@ -25,7 +26,7 @@
         <span class="status-unresolved">未解決</span>
       <% } %>
 
-      <!-- ===== 発展課題G：解決状態の表示 END ===== -->
+      <!-- ===== ADVANCED G：END ===== -->
 
       <h2><%= questions[0].title %></h2>
       <p><%= questions[0].content %></p>
@@ -33,33 +34,44 @@
       <p>投稿者：<%= questions[0].name %></p>
       <p><%= questions[0].date.toLocaleString("ja-JP") %></p>
 
-      <a href="/update?id=<%= questions[0].id %>">編集する</a>
-      <a href="/delete?id=<%= questions[0].id %>">削除する</a>
 
-      <!-- ===== 発展課題G：解決状態の変更 START ===== -->
+      <!-- ===== ADVANCED B：質問者本人のみ操作可能 START ===== -->
 
-      <form action="/status" method="POST">
+      <% if (userId !== null && questions[0].user_id === userId) { %>
 
-        <input type="hidden" name="id"
-          value="<%= questions[0].id %>">
+        <a href="/update?id=<%= questions[0].id %>">編集する</a>
+        <a href="/delete?id=<%= questions[0].id %>">削除する</a>
 
-        <% if (questions[0].resolved) { %>
 
-          <input type="hidden" name="resolved" value="false">
-          <button type="submit">未解決に戻す</button>
+        <!-- ===== ADVANCED G：解決状態の変更 START ===== -->
 
-        <% } else { %>
+        <form action="/status" method="POST">
 
-          <input type="hidden" name="resolved" value="true">
-          <button type="submit">解決済みにする</button>
+          <input type="hidden" name="id"
+            value="<%= questions[0].id %>">
 
-        <% } %>
+          <% if (questions[0].resolved) { %>
 
-      </form>
+            <input type="hidden" name="resolved" value="false">
+            <button type="submit">未解決に戻す</button>
 
-      <!-- ===== 発展課題G：解決状態の変更 END ===== -->
+          <% } else { %>
+
+            <input type="hidden" name="resolved" value="true">
+            <button type="submit">解決済みにする</button>
+
+          <% } %>
+
+        </form>
+
+        <!-- ===== ADVANCED G：END ===== -->
+
+      <% } %>
+
+      <!-- ===== ADVANCED B：END ===== -->
 
     </div>
+
 
     <h2>回答一覧（<%= answers.length %>件）</h2>
 
@@ -68,44 +80,73 @@
     <% } %>
 
     <% for (let i = 0; i < answers.length; i++) { %>
+
       <div class="card">
+
         <p><%= answers[i].content %></p>
         <p>回答者：<%= answers[i].name %></p>
 
-        <form action="/delete/answer" method="POST">
 
-          <input type="hidden" name="answer_id"
-            value="<%= answers[i].id %>">
+        <!-- ===== ADVANCED B：回答者本人のみ削除可能 START ===== -->
+
+        <% if (userId !== null && answers[i].user_id === userId) { %>
+
+          <form action="/delete/answer" method="POST">
+
+            <input type="hidden" name="answer_id"
+              value="<%= answers[i].id %>">
+
+            <input type="hidden" name="question_id"
+              value="<%= questions[0].id %>">
+
+            <button type="submit">回答を削除する</button>
+
+          </form>
+
+        <% } %>
+
+        <!-- ===== ADVANCED B：END ===== -->
+
+      </div>
+
+    <% } %>
+
+
+    <!-- ===== ADVANCED B：ログイン中のみ回答可能 START ===== -->
+
+    <% if (userId !== null) { %>
+
+      <div class="card">
+        <h2>回答を投稿する</h2>
+
+        <form action="/detail" method="POST">
 
           <input type="hidden" name="question_id"
             value="<%= questions[0].id %>">
 
-          <button type="submit">回答を削除する</button>
+          <p>回答者名</p>
+          <input type="text" value="<%= username %>" readonly>
+
+          <p>回答内容</p>
+          <textarea name="content" rows="5" required></textarea>
+
+          <p>
+            <button type="submit">回答する</button>
+          </p>
 
         </form>
       </div>
+
+    <% } else { %>
+
+      <div class="card">
+        <p>回答するにはログインが必要です。</p>
+        <a href="/auth/login">ログインする</a>
+      </div>
+
     <% } %>
 
-    <div class="card">
-      <h2>回答を投稿する</h2>
-
-      <form action="/detail" method="POST">
-
-        <input type="hidden" name="question_id"
-          value="<%= questions[0].id %>">
-
-        <p>回答者名</p>
-        <input type="text" name="name" required>
-
-        <p>回答内容</p>
-        <textarea name="content" rows="5" required></textarea>
-
-        <p>
-          <button type="submit">回答する</button>
-        </p>
-
-      </form>
-    </div>
+    <!-- ===== ADVANCED B：END ===== -->
 
   </body>
 </html>

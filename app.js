@@ -4,6 +4,11 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// ===== ADVANCED A：Sessionの準備 START =====
+require('dotenv/config');
+var session = require('express-session');
+// ===== ADVANCED A：END =====
+
 var indexRouter = require('./routes/index');
 var searchRouter = require('./routes/search');
 var createRouter = require('./routes/create');
@@ -12,6 +17,8 @@ var detailRouter = require('./routes/detail');
 var updateRouter = require('./routes/update');
 
 var statusRouter = require('./routes/advanced/status');
+// ===== ADVANCED A：認証ルーター =====
+var authRouter = require('./routes/advanced/auth');
 
 
 var app = express();
@@ -24,6 +31,28 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// ===== ADVANCED A：Sessionの設定 START =====
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}));
+// ===== ADVANCED A：END =====
+
+// ===== ADVANCED A：ログイン情報をEJSに渡す =====
+app.use(function (req, res, next) {
+    res.locals.userId = req.session.userId || null;
+    res.locals.username = req.session.username || null;
+    next();
+});
+// ===== ADVANCED A：END =====
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
@@ -34,6 +63,8 @@ app.use('/detail', detailRouter);
 app.use('/update', updateRouter);
 
 app.use('/status', statusRouter);
+// ===== ADVANCED A：認証ルーティング =====
+app.use('/auth', authRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

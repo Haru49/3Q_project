@@ -6,19 +6,38 @@ const prisma = new PrismaClient();
 
 router.get("/", async function (req, res, next) {
     try {
+
+        // ===== ADVANCED B：ログイン確認 START =====
+
+        if (!req.session.userId) {
+            return res.redirect("/auth/login");
+        }
+
+        // ===== ADVANCED B：END =====
+
         const id = Number(req.query.id);
 
         const question_id = await prisma.questions.findMany({
             where: {
                 id: id
             }
-        })
+        });
 
-        if(question_id.length === 0) {
+        if (question_id.length === 0) {
             return res.status(404).send("質問が見つかりません");
         }
 
-        res.render("update", {question: question_id});
+        // ===== ADVANCED B：編集権限の確認 START =====
+
+        if (question_id[0].user_id !== req.session.userId) {
+            return res.status(403).send("編集する権限がありません");
+        }
+
+        // ===== ADVANCED B：END =====
+
+        res.render("update", {
+            question: question_id
+        });
 
     } catch (error) {
         console.error(error);
@@ -28,6 +47,15 @@ router.get("/", async function (req, res, next) {
 
 router.post("/", async function (req, res, next) {
     try {
+
+        // ===== ADVANCED B：ログイン確認 START =====
+
+        if (!req.session.userId) {
+            return res.status(401).send("ログインしてください");
+        }
+
+        // ===== ADVANCED B：END =====
+
         const id = Number(req.body.id);
 
         const title = (req.body.title || "").trim();
@@ -38,16 +66,37 @@ router.post("/", async function (req, res, next) {
             return res.status(400).send("必須項目を入力してください");
         }
 
-        await prisma.questions.update({
+        // ===== ADVANCED B：編集権限の確認 START =====
+
+        const questions = await prisma.questions.findMany({
             where: {
                 id: id
+            }
+        });
+
+        if (questions.length === 0) {
+            return res.status(404).send("質問が見つかりません");
+        }
+
+        if (questions[0].user_id !== req.session.userId) {
+            return res.status(403).send("編集する権限がありません");
+        }
+
+        // ===== ADVANCED B：END =====
+
+        await prisma.questions.update({
+            where: {
+                id: id,
+
+                // ADVANCED B：本人の投稿だけを更新する
+                user_id: req.session.userId
             },
             data: {
                 title: title,
                 content: content,
                 category: category
             }
-        })
+        });
 
         res.redirect("/detail?id=" + id);
 

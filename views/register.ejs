@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+    <!-- ===== ADVANCED A：新規登録画面 START ===== -->
+
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <div class="card">
+      <h2>新規ユーザー登録</h2>
+
+      <form action="/auth/register" method="POST">
+
+        <p>ユーザー名</p>
+        <input type="text" name="username"
+          autocomplete="username" required>
+
+        <p>パスワード</p>
+        <input type="password" name="password"
+          autocomplete="new-password" minlength="8" required>
+
+        <p>パスワードは8文字以上で入力してください。</p>
+
+        <p>
+          <button type="submit">登録する</button>
+        </p>
+
+      </form>
+
+      <p>すでにアカウントを持っている方</p>
+      <a href="/auth/login">ログインする</a>
+    </div>
+
+    <!-- ===== ADVANCED A：END ===== -->
+  </body>
+</html>

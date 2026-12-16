@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+    <!-- ===== ADVANCED A：ログイン画面 START ===== -->
+
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <div class="card">
+      <h2>ログイン</h2>
+
+      <form action="/auth/login" method="POST">
+
+        <p>ユーザー名</p>
+        <input type="text" name="username"
+          autocomplete="username" required>
+
+        <p>パスワード</p>
+        <input type="password" name="password"
+          autocomplete="current-password" required>
+
+        <p>
+          <button type="submit">ログインする</button>
+        </p>
+
+      </form>
+
+      <p>アカウントを持っていない方</p>
+      <a href="/auth/register">新規登録する</a>
+    </div>
+
+    <!-- ===== ADVANCED A：END ===== -->
+  </body>
+</html>
