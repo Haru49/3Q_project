@@ -1,3 +1,4 @@
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -8,6 +9,17 @@ var logger = require('morgan');
 
 require('dotenv/config');
 var session = require('express-session');
+
+// ===== DEPLOY：Sessionの永続化 START =====
+
+const { Pool } = require('pg');
+const PgSession = require('connect-pg-simple')(session);
+
+const sessionPool = new Pool({
+    connectionString: process.env.DATABASE_URL
+});
+
+// ===== DEPLOY：END =====
 
 // ===== ADVANCED A：END =====
 
@@ -64,14 +76,39 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
+
 // ===== ADVANCED A：Sessionの設定 START =====
 
+// ===== DEPLOY：VercelのHTTPS接続への対応 START =====
+
+if (process.env.VERCEL) {
+    app.set('trust proxy', 1);
+}
+
+// ===== DEPLOY：END =====
+
 app.use(session({
+
+    // ===== DEPLOY：Sessionの永続化 START =====
+
+    store: new PgSession({
+        pool: sessionPool,
+        tableName: 'session',
+        createTableIfMissing: true,
+        pruneSessionInterval: false
+    }),
+
+    // ===== DEPLOY：END =====
+
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+
+        // DEPLOY：VercelではHTTPS通信のみCookieを送信
+        secure: Boolean(process.env.VERCEL),
+
         sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
