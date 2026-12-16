@@ -41,7 +41,6 @@ router.post("/", async function (req, res, next) {
 
         // ===== ADVANCED B：END =====
 
-
         if (title === "" || content === "" || name === "" || category === "") {
             return res.status(400).send("必須項目を入力してください");
         }
