@@ -15,6 +15,7 @@
     <h2>質問一覧</h2>
 
     <form action="/search" method="POST">
+
       <input type="text" name="keyword" placeholder="質問を検索" />
 
       <select name="category">
@@ -24,7 +25,23 @@
         <option value="その他">その他</option>
       </select>
 
+      <!-- ===== ADVANCED E：高度な検索 START ===== -->
+
+      <select name="resolved">
+        <option value="">すべての解決状態</option>
+        <option value="false">未解決</option>
+        <option value="true">解決済み</option>
+      </select>
+
+      <select name="sort">
+        <option value="date">新着順</option>
+        <option value="answers">回答件数が多い順</option>
+      </select>
+
+      <!-- ===== ADVANCED E：END ===== -->
+
       <button type="submit">検索</button>
+
     </form>
 
     <% if (questions.length === 0) { %>
@@ -38,7 +55,7 @@
           <%= questions[i].category %>
         </span>
 
-        <!-- ===== 発展課題G：解決状態の表示 START ===== -->
+        <!-- ===== ADVANCED G：解決状態の表示 START ===== -->
 
         <% if (questions[i].resolved) { %>
           <span class="status-resolved">解決済み</span>
@@ -46,7 +63,7 @@
           <span class="status-unresolved">未解決</span>
         <% } %>
 
-        <!-- ===== 発展課題G：解決状態の表示 END ===== -->
+        <!-- ===== ADVANCED G：END ===== -->
 
         <h2><%= questions[i].title %></h2>
         <p><%= questions[i].content %></p>

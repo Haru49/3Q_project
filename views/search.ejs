@@ -34,6 +34,48 @@
 
         </select>
 
+        <!-- ===== ADVANCED E：解決状態の絞り込み START ===== -->
+
+        <select name="resolved">
+
+          <option value=""
+            <%= resolved === "" ? "selected" : "" %>>
+            すべての解決状態
+          </option>
+
+          <option value="false"
+            <%= resolved === "false" ? "selected" : "" %>>
+            未解決
+          </option>
+
+          <option value="true"
+            <%= resolved === "true" ? "selected" : "" %>>
+            解決済み
+          </option>
+
+        </select>
+
+        <!-- ===== ADVANCED E：END ===== -->
+
+
+        <!-- ===== ADVANCED E：並べ替え START ===== -->
+
+        <select name="sort">
+
+          <option value="date"
+            <%= sort === "date" ? "selected" : "" %>>
+            新着順
+          </option>
+
+          <option value="answers"
+            <%= sort === "answers" ? "selected" : "" %>>
+            回答件数が多い順
+          </option>
+
+        </select>
+
+        <!-- ===== ADVANCED E：END ===== -->
+
         <button type="submit">検索する</button>
 
       </form>
@@ -53,7 +95,7 @@
           <%= questions[i].category %>
         </span>
 
-        <!-- ===== 発展課題G：解決状態の表示 START ===== -->
+        <!-- ===== ADVANCED G：解決状態の表示 START ===== -->
 
         <% if (questions[i].resolved) { %>
           <span class="status-resolved">解決済み</span>
@@ -61,10 +103,16 @@
           <span class="status-unresolved">未解決</span>
         <% } %>
 
-        <!-- ===== 発展課題G：解決状態の表示 END ===== -->
+        <!-- ===== ADVANCED G：END ===== -->
 
         <h2><%= questions[i].title %></h2>
         <p><%= questions[i].content %></p>
+
+        <!-- ===== ADVANCED E：回答件数の表示 START ===== -->
+
+        <p>回答件数：<%= questions[i]._count.answers %>件</p>
+
+        <!-- ===== ADVANCED E：END ===== -->
 
         <p>投稿者：<%= questions[i].name %></p>
         <p><%= questions[i].date.toLocaleString("ja-JP") %></p>
