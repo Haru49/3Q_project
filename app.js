@@ -5,8 +5,10 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 // ===== ADVANCED A：Sessionの準備 START =====
+
 require('dotenv/config');
 var session = require('express-session');
+
 // ===== ADVANCED A：END =====
 
 var indexRouter = require('./routes/index');
@@ -17,13 +19,19 @@ var detailRouter = require('./routes/detail');
 var updateRouter = require('./routes/update');
 
 var statusRouter = require('./routes/advanced/status');
+
 // ===== ADVANCED A：認証ルーター =====
+
 var authRouter = require('./routes/advanced/auth');
 
+// ===== ADVANCED C：ベストアンサールーター START =====
+
+var bestAnswerRouter = require('./routes/advanced/bestAnswer');
+
+// ===== ADVANCED C：END =====
 
 var app = express();
 
-// view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
@@ -33,6 +41,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
 // ===== ADVANCED A：Sessionの設定 START =====
+
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -43,14 +52,18 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
+
 // ===== ADVANCED A：END =====
 
+
 // ===== ADVANCED A：ログイン情報をEJSに渡す =====
-app.use(function (req, res, next) {
+
+app.use(function(req, res, next) {
     res.locals.userId = req.session.userId || null;
     res.locals.username = req.session.username || null;
     next();
 });
+
 // ===== ADVANCED A：END =====
 
 app.use(express.static(path.join(__dirname, 'public')));
@@ -63,23 +76,24 @@ app.use('/detail', detailRouter);
 app.use('/update', updateRouter);
 
 app.use('/status', statusRouter);
-// ===== ADVANCED A：認証ルーティング =====
 app.use('/auth', authRouter);
 
-// catch 404 and forward to error handler
+// ===== ADVANCED C：ルーティング START =====
+
+app.use('/bestAnswer', bestAnswerRouter);
+
+// ===== ADVANCED C：END =====
+
 app.use(function(req, res, next) {
-  next(createError(404));
+    next(createError(404));
 });
 
-// error handler
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+    res.locals.message = err.message;
+    res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+    res.status(err.status || 500);
+    res.render('error');
 });
 
 module.exports = app;

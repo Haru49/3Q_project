@@ -83,8 +83,42 @@
 
       <div class="card">
 
+        <!-- ===== ADVANCED C：ベストアンサーの表示 START ===== -->
+
+        <% if (questions[0].best_answer_id === answers[i].id) { %>
+
+          <span class="best-answer">ベストアンサー</span>
+
+        <% } %>
+
+        <!-- ===== ADVANCED C：END ===== -->
+
+
         <p><%= answers[i].content %></p>
         <p>回答者：<%= answers[i].name %></p>
+
+
+        <!-- ===== ADVANCED C：ベストアンサーの選択 START ===== -->
+
+        <% if (userId !== null &&
+               questions[0].user_id === userId &&
+               questions[0].best_answer_id !== answers[i].id) { %>
+
+          <form action="/bestAnswer" method="POST">
+
+            <input type="hidden" name="question_id"
+              value="<%= questions[0].id %>">
+
+            <input type="hidden" name="answer_id"
+              value="<%= answers[i].id %>">
+
+            <button type="submit">ベストアンサーに選ぶ</button>
+
+          </form>
+
+        <% } %>
+
+        <!-- ===== ADVANCED C：END ===== -->
 
 
         <!-- ===== ADVANCED B：回答者本人のみ削除可能 START ===== -->
