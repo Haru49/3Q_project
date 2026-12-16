@@ -53,6 +53,16 @@
           <%= questions[i].category %>
         </span>
 
+        <!-- ===== 発展課題G：解決状態の表示 START ===== -->
+
+        <% if (questions[i].resolved) { %>
+          <span class="status-resolved">解決済み</span>
+        <% } else { %>
+          <span class="status-unresolved">未解決</span>
+        <% } %>
+
+        <!-- ===== 発展課題G：解決状態の表示 END ===== -->
+
         <h2><%= questions[i].title %></h2>
         <p><%= questions[i].content %></p>
 

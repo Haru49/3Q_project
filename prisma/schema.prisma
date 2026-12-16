@@ -22,5 +22,6 @@ model questions {
   name     String
   category String
   date     DateTime  @default(now()) @db.Timestamptz(6)
+  resolved Boolean   @default(false)
   answers  answers[]
 }

@@ -17,6 +17,16 @@
         <%= questions[0].category %>
       </span>
 
+      <!-- ===== 発展課題G：解決状態の表示 START ===== -->
+
+      <% if (questions[0].resolved) { %>
+        <span class="status-resolved">解決済み</span>
+      <% } else { %>
+        <span class="status-unresolved">未解決</span>
+      <% } %>
+
+      <!-- ===== 発展課題G：解決状態の表示 END ===== -->
+
       <h2><%= questions[0].title %></h2>
       <p><%= questions[0].content %></p>
 
@@ -25,6 +35,30 @@
 
       <a href="/update?id=<%= questions[0].id %>">編集する</a>
       <a href="/delete?id=<%= questions[0].id %>">削除する</a>
+
+      <!-- ===== 発展課題G：解決状態の変更 START ===== -->
+
+      <form action="/status" method="POST">
+
+        <input type="hidden" name="id"
+          value="<%= questions[0].id %>">
+
+        <% if (questions[0].resolved) { %>
+
+          <input type="hidden" name="resolved" value="false">
+          <button type="submit">未解決に戻す</button>
+
+        <% } else { %>
+
+          <input type="hidden" name="resolved" value="true">
+          <button type="submit">解決済みにする</button>
+
+        <% } %>
+
+      </form>
+
+      <!-- ===== 発展課題G：解決状態の変更 END ===== -->
+
     </div>
 
     <h2>回答一覧（<%= answers.length %>件）</h2>

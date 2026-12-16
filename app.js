@@ -11,6 +11,8 @@ var deleteRouter = require('./routes/delete');
 var detailRouter = require('./routes/detail');
 var updateRouter = require('./routes/update');
 
+var statusRouter = require('./routes/advanced/status');
+
 
 var app = express();
 
@@ -30,6 +32,8 @@ app.use('/create', createRouter);
 app.use('/delete', deleteRouter);
 app.use('/detail', detailRouter);
 app.use('/update', updateRouter);
+
+app.use('/status', statusRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
