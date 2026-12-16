@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>質問一覧</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Q&A</h1>
+      <a class="button" href="/create">質問する +</a>
+    </header>
+
+    <h2>質問一覧</h2>
+
+    <form action="/search" method="POST">
+      <input type="text" name="keyword" placeholder="質問を検索" />
+
+      <select name="category">
+        <option value="">すべてのカテゴリ</option>
+        <option value="授業">授業</option>
+        <option value="課外活動">課外活動</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <button type="submit">検索</button>
+    </form>
+
+    <% if (questions.length === 0) { %>
+      <p>まだ質問がありません。</p>
+    <% } %>
+
+    <% for (let i = 0; i < questions.length; i++) { %>
+      <div class="card">
+        <span class="category">
+          <%= questions[i].category %>
+        </span>
+
+        <h2><%= questions[i].title %></h2>
+        <p><%= questions[i].content %></p>
+
+        <div class="card-footer">
+          <p>投稿者：<%= questions[i].name %></p>
+          <p><%= questions[i].date.toLocaleString("ja-JP") %></p>
+          <a href="/detail?id=<%= questions[i].id %>">
+            詳細を見る →
+          </a>
+        </div>
+      </div>
+    <% } %>
+
+  </body>
+</html>

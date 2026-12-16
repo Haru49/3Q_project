@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>質問詳細</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <div class="card">
+      <span class="category">
+        <%= questions[0].category %>
+      </span>
+
+      <h2><%= questions[0].title %></h2>
+      <p><%= questions[0].content %></p>
+
+      <p>投稿者：<%= questions[0].name %></p>
+      <p><%= questions[0].date.toLocaleString("ja-JP") %></p>
+
+      <a href="/update?id=<%= questions[0].id %>">編集する</a>
+      <a href="/delete?id=<%= questions[0].id %>">削除する</a>
+    </div>
+
+    <h2>回答一覧（<%= answers.length %>件）</h2>
+
+    <% if (answers.length === 0) { %>
+      <p>まだ回答がありません。</p>
+    <% } %>
+
+    <% for (let i = 0; i < answers.length; i++) { %>
+      <div class="card">
+        <p><%= answers[i].content %></p>
+        <p>回答者：<%= answers[i].name %></p>
+
+        <form action="/delete/answer" method="POST">
+
+          <input type="hidden" name="answer_id"
+            value="<%= answers[i].id %>">
+
+          <input type="hidden" name="question_id"
+            value="<%= questions[0].id %>">
+
+          <button type="submit">回答を削除する</button>
+
+        </form>
+      </div>
+    <% } %>
+
+    <div class="card">
+      <h2>回答を投稿する</h2>
+
+      <form action="/detail" method="POST">
+
+        <input type="hidden" name="question_id"
+          value="<%= questions[0].id %>">
+
+        <p>回答者名</p>
+        <input type="text" name="name" required>
+
+        <p>回答内容</p>
+        <textarea name="content" rows="5" required></textarea>
+
+        <p>
+          <button type="submit">回答する</button>
+        </p>
+
+      </form>
+    </div>
+
+  </body>
+</html>

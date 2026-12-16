@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <div class="card">
+      <h2>質問を検索する</h2>
+
+      <form action="/search" method="POST">
+
+        <input type="text" name="keyword"
+          value="<%= keyword %>"
+          placeholder="キーワードを入力">
+
+        <select name="category">
+
+          <option value="">すべてのカテゴリ</option>
+
+          <% for (const item of ["授業", "課外活動", "その他"]) { %>
+            <option value="<%= item %>"
+              <%= category === item ? "selected" : "" %>>
+              <%= item %>
+            </option>
+          <% } %>
+
+        </select>
+
+        <button type="submit">検索する</button>
+
+      </form>
+    </div>
+
+    <h2>検索結果（<%= questions.length %>件）</h2>
+
+    <% if (questions.length === 0) { %>
+      <p>該当する質問が見つかりませんでした。</p>
+    <% } %>
+
+    <% for (let i = 0; i < questions.length; i++) { %>
+
+      <div class="card">
+
+        <span class="category">
+          <%= questions[i].category %>
+        </span>
+
+        <h2><%= questions[i].title %></h2>
+        <p><%= questions[i].content %></p>
+
+        <p>投稿者：<%= questions[i].name %></p>
+        <p><%= questions[i].date.toLocaleString("ja-JP") %></p>
+
+        <a href="/detail?id=<%= questions[i].id %>">
+          詳細を見る →
+        </a>
+
+      </div>
+
+    <% } %>
+
+  </body>
+</html>

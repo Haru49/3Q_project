@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>質問削除</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <div class="card">
+      <h2>質問を削除しますか？</h2>
+
+      <h3><%= question[0].title %></h3>
+      <p><%= question[0].content %></p>
+
+      <p>この質問に関連する回答もすべて削除されます。</p>
+      <p>削除したデータは元に戻せません。</p>
+
+      <form action="/delete" method="POST">
+
+        <input type="hidden" name="id" value="<%= question[0].id %>">
+
+        <button type="submit">削除する</button>
+
+        <a href="/detail?id=<%= question[0].id %>">
+          キャンセル
+        </a>
+
+      </form>
+    </div>
+  </body>
+</html>
