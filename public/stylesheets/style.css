@@ -124,3 +124,81 @@ button, .button {
 }
 
 /* ===== ADVANCED C：END ===== */
+
+/* ===== ADVANCED D：いいね機能 START ===== */
+
+.like-button {
+    background-color: #ffffff;
+    color: #6b7280;
+    border: 1px solid #d1d5db;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.like-button:hover {
+    background-color: #f3f4f6;
+}
+
+.like-button.liked {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border-color: #dc2626;
+}
+
+.like-button.liked:hover {
+    background-color: #fecaca;
+}
+
+.like-count {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ===== ADVANCED D：END ===== */
+
+/* ===== ADVANCED F：通知機能 START ===== */
+
+.notification-link {
+    display: inline-block;
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.notification-count {
+    display: inline-block;
+    background-color: #dc2626;
+    color: white;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.notification-unread {
+    border-left: 4px solid #2563eb;
+    background-color: #f8faff;
+}
+
+.notification-unread-label {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.notification-read-label {
+    display: inline-block;
+    background-color: #e5e7eb;
+    color: #6b7280;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* ===== ADVANCED F：END ===== */

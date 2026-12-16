@@ -11,6 +11,15 @@ var session = require('express-session');
 
 // ===== ADVANCED A：END =====
 
+
+// ===== ADVANCED F：Prismaの準備 START =====
+
+const { PrismaClient } = require("@prisma/client");
+const prisma = new PrismaClient();
+
+// ===== ADVANCED F：END =====
+
+
 var indexRouter = require('./routes/index');
 var searchRouter = require('./routes/search');
 var createRouter = require('./routes/create');
@@ -29,6 +38,21 @@ var authRouter = require('./routes/advanced/auth');
 var bestAnswerRouter = require('./routes/advanced/bestAnswer');
 
 // ===== ADVANCED C：END =====
+
+
+// ===== ADVANCED D：いいねルーター START =====
+
+var likesRouter = require('./routes/advanced/likes');
+
+// ===== ADVANCED D：END =====
+
+
+// ===== ADVANCED F：通知ルーター START =====
+
+var notificationsRouter = require('./routes/advanced/notifications');
+
+// ===== ADVANCED F：END =====
+
 
 var app = express();
 
@@ -66,7 +90,39 @@ app.use(function(req, res, next) {
 
 // ===== ADVANCED A：END =====
 
+
 app.use(express.static(path.join(__dirname, 'public')));
+
+
+// ===== ADVANCED F：未読通知件数の取得 START =====
+
+app.use(async function(req, res, next) {
+    try {
+
+        res.locals.unreadCount = 0;
+
+        if (req.session.userId &&
+            req.method === "GET" &&
+            req.path === "/") {
+
+            res.locals.unreadCount = await prisma.notifications.count({
+                where: {
+                    user_id: req.session.userId,
+                    is_read: false
+                }
+            });
+
+        }
+
+        next();
+
+    } catch (error) {
+        next(error);
+    }
+});
+
+// ===== ADVANCED F：END =====
+
 
 app.use('/', indexRouter);
 app.use('/search', searchRouter);
@@ -83,6 +139,21 @@ app.use('/auth', authRouter);
 app.use('/bestAnswer', bestAnswerRouter);
 
 // ===== ADVANCED C：END =====
+
+
+// ===== ADVANCED D：ルーティング START =====
+
+app.use('/likes', likesRouter);
+
+// ===== ADVANCED D：END =====
+
+
+// ===== ADVANCED F：ルーティング START =====
+
+app.use('/notifications', notificationsRouter);
+
+// ===== ADVANCED F：END =====
+
 
 app.use(function(req, res, next) {
     next(createError(404));

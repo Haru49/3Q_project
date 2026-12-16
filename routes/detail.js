@@ -22,7 +22,16 @@ router.get("/", async function (req, res, next) {
         const answers = await prisma.answers.findMany({
             where: {
                 question_id: id
+            },
+
+            // ===== ADVANCED D：いいね情報の取得 START =====
+
+            include: {
+                likes: true
             }
+
+            // ===== ADVANCED D：END =====
+
         });
 
         res.render("detail.ejs", {
@@ -76,16 +85,43 @@ router.post("/", async function (req, res, next) {
             return res.status(404).send("質問が見つかりません");
         }
 
-        await prisma.answers.create({
-            data: {
-                name: name,
-                content: content,
-                question_id: question_id,
 
-                // ADVANCED B：回答者IDを保存
-                user_id: user_id
+        // ===== ADVANCED F：回答と通知の登録 START =====
+
+        await prisma.$transaction(async function (tx) {
+
+            const newAnswer = await tx.answers.create({
+                data: {
+                    name: name,
+                    content: content,
+                    question_id: question_id,
+
+                    // ADVANCED B：回答者IDを保存
+                    user_id: user_id
+                }
+            });
+
+            const questionUserId = questions[0].user_id;
+
+            // 質問者本人への自己通知を除外する
+
+            if (questionUserId !== null &&
+                questionUserId !== user_id) {
+
+                await tx.notifications.create({
+                    data: {
+                        user_id: questionUserId,
+                        question_id: question_id,
+                        answer_id: newAnswer.id
+                    }
+                });
+
             }
+
         });
+
+        // ===== ADVANCED F：END =====
+
 
         res.redirect("/detail?id=" + question_id);
 

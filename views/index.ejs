@@ -28,6 +28,24 @@
 
         <p>ログイン中：<%= username %> さん</p>
 
+
+        <!-- ===== ADVANCED F：通知へのリンク START ===== -->
+
+        <a class="notification-link" href="/notifications">
+
+          通知一覧
+
+          <% if (unreadCount > 0) { %>
+            <span class="notification-count">
+              <%= unreadCount %>
+            </span>
+          <% } %>
+
+        </a>
+
+        <!-- ===== ADVANCED F：END ===== -->
+
+
         <form action="/auth/logout" method="POST">
           <button type="submit">ログアウト</button>
         </form>

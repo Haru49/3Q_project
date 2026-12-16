@@ -98,6 +98,61 @@
         <p>回答者：<%= answers[i].name %></p>
 
 
+        <!-- ===== ADVANCED D：いいね機能 START ===== -->
+
+        <% let liked = false; %>
+
+        <% for (let j = 0; j < answers[i].likes.length; j++) { %>
+
+          <% if (answers[i].likes[j].user_id === userId) { %>
+            <% liked = true; %>
+          <% } %>
+
+        <% } %>
+
+
+        <% if (userId !== null) { %>
+
+          <form action="/likes" method="POST">
+
+            <input type="hidden" name="answer_id"
+              value="<%= answers[i].id %>">
+
+            <input type="hidden" name="question_id"
+              value="<%= questions[0].id %>">
+
+
+            <% if (liked) { %>
+
+              <input type="hidden" name="action" value="unlike">
+
+              <button class="like-button liked" type="submit">
+                ♥ <%= answers[i].likes.length %> いいね済み
+              </button>
+
+            <% } else { %>
+
+              <input type="hidden" name="action" value="like">
+
+              <button class="like-button" type="submit">
+                ♡ <%= answers[i].likes.length %> いいね
+              </button>
+
+            <% } %>
+
+          </form>
+
+        <% } else { %>
+
+          <p class="like-count">
+            ♡ <%= answers[i].likes.length %> いいね
+          </p>
+
+        <% } %>
+
+        <!-- ===== ADVANCED D：END ===== -->
+
+
         <!-- ===== ADVANCED C：ベストアンサーの選択 START ===== -->
 
         <% if (userId !== null &&

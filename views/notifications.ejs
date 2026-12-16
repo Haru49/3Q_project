@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>通知一覧</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+
+  <body>
+
+    <!-- ===== ADVANCED F：通知一覧 START ===== -->
+
+    <header>
+      <h1>Q&A</h1>
+      <a href="/">質問一覧に戻る</a>
+    </header>
+
+    <h2>通知一覧</h2>
+
+    <p><%= username %> さんへの通知</p>
+
+    <% if (notifications.length === 0) { %>
+
+      <div class="card">
+        <p>まだ通知はありません。</p>
+      </div>
+
+    <% } %>
+
+
+    <% for (let i = 0; i < notifications.length; i++) { %>
+
+      <div class="card <%= notifications[i].is_read ? '' : 'notification-unread' %>">
+
+
+        <% if (notifications[i].is_read) { %>
+
+          <span class="notification-read-label">
+            既読
+          </span>
+
+        <% } else { %>
+
+          <span class="notification-unread-label">
+            未読
+          </span>
+
+        <% } %>
+
+
+        <h3>
+          <%= notifications[i].questions.title %>
+        </h3>
+
+        <p>
+          <%= notifications[i].answers.name %>
+          さんから新しい回答が届きました。
+        </p>
+
+        <p>
+          <%= notifications[i].answers.content %>
+        </p>
+
+        <p>
+          <%= notifications[i].date.toLocaleString("ja-JP") %>
+        </p>
+
+        <a href="/detail?id=<%= notifications[i].question_id %>">
+          質問を確認する →
+        </a>
+
+
+        <% if (!notifications[i].is_read) { %>
+
+          <form action="/notifications/read" method="POST">
+
+            <input type="hidden" name="id"
+              value="<%= notifications[i].id %>">
+
+            <button type="submit">既読にする</button>
+
+          </form>
+
+        <% } %>
+
+      </div>
+
+    <% } %>
+
+    <!-- ===== ADVANCED F：END ===== -->
+
+  </body>
+</html>
